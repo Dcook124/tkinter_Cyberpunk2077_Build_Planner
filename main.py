@@ -7,14 +7,15 @@ root.geometry("500x500")
 
 # Label creation for testing purposes 
 
-label = tk.Label(root, text = "Test")
-label.pack()
+label_text = tk.Label(root, text = "Test")
+label_text.pack()
 
 # Menu creation 
 
 menubar = tk.Menu(root)
 root.config(menu = menubar)
 file_menu = tk.Menu(menubar)
+
 file_menu.add_command(
     label = "Exit",
     command = root.destroy,
@@ -22,24 +23,24 @@ file_menu.add_command(
 
 file_menu.add_command(
     label = "Cyberware",
-    command = lambda: label.config(text = "Cyberware")
+    command = lambda: label_text.config(text = "Cyberware")
 )
 
 file_menu.add_command(
     label = "Character tree",
-    command = lambda: label.config(text = "Character tree")
+    command = lambda: label_text.config(text = "Character tree")
 )
 file_menu.add_command(
     label = "Inventory",
-    command = lambda: label.config(text = "Inventory")
+    command = lambda: label_text.config(text = "Inventory")
 )
 file_menu.add_command(
     label = "Profile",
-    command = lambda: label.config(text = "Profile")
+    command = lambda: label_text.config(text = "Profile")
 )
 file_menu.add_command(
     label = "Summary",
-    command = lambda: label.config(text = "Summary")
+    command = lambda: label_text.config(text = "Summary")
 )
 
 menubar.add_cascade(
@@ -47,6 +48,13 @@ menubar.add_cascade(
     menu = file_menu,
     underline = 0
 )
+
+# Image display 
+
+tk_image = tk.PhotoImage(file = "./images/body_tree.png")
+label_img = tk.Label(root, image = tk_image)
+label_img.pack()
+
 
 # This starts the main GUI event loop 
 
